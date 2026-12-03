@@ -1,0 +1,62 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>AI 앱 배우기</title><meta name="description" content="하고 싶은 일로 골라 10분씩 배우는 AI 앱">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>:root{--ink:#141414;--cream:#F5F1EA;--paper:#FBF8F3;--pink:#FF4FA0;--muted:#6B645C;--line:#E4DDD2;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:'Noto Sans KR',"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.bar,.hero{background:var(--ink);color:var(--cream)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700}
+.bar a{text-decoration:none;padding:12px 0}
+.hero .wrap{padding-block:24px 32px;display:grid;gap:10px}
+.hero h1{font-weight:900;font-size:clamp(28px,7vw,42px);line-height:1.3;letter-spacing:-.03em;text-wrap:balance}
+.hero p{color:#d8d2c8;font-size:16px}
+main{padding-block:8px 56px}
+h2{font-weight:900;font-size:22px;line-height:1.4;letter-spacing:-.02em;margin:36px 0 12px}
+ul.dot{margin-left:1.2em;display:grid;gap:6px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.muted{color:var(--muted);font-size:15px}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--pink);color:var(--ink);font-weight:900;font-size:17px;padding:13px 16px;text-align:center;text-decoration:none}
+.btn.line{background:transparent;border:2px solid var(--ink)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.goals button{min-height:56px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;font-size:16px;line-height:1.4}
+.goals button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.apps{list-style:none;display:grid;gap:10px}
+.apps a{display:block;text-decoration:none}
+.apps b{font-weight:900;font-size:18px}.apps .k{font-size:14px;color:var(--muted);margin-left:8px}
+.apps .w{display:block;font-size:16px}
+.apps .done b::after{content:" ✓ 배웠어요";font-size:14px;color:#b3125f}
+.steps{list-style:none;display:grid;gap:10px}
+.steps label{display:grid;grid-template-columns:30px 1fr;gap:10px;cursor:pointer}
+.steps input{width:26px;height:26px;margin-top:2px;accent-color:#d81b76}
+.steps b{font-weight:700}.see{display:block;font-size:15px;color:var(--muted);margin-top:4px}
+.copy{background:var(--ink);color:var(--cream);border-radius:12px;padding:14px;margin-top:10px;font-size:16px}
+.copy p{white-space:pre-wrap}.copy .long{max-height:230px;overflow:auto}.copy small{display:block;margin-top:8px;font-size:14px;color:#d8d2c8}
+.copy button{margin-top:10px;min-height:44px;border:0;border-radius:10px;background:var(--pink);color:var(--ink);font-weight:900;font-size:15px;padding:8px 18px}
+.stack{display:grid;gap:12px}.stack h3{font-size:17px;font-weight:900}
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+summary{min-height:52px;padding:12px 0;font-weight:700;cursor:pointer}details p{padding-bottom:14px}
+.links a{display:block;padding:10px 0;font-size:16px}
+footer{background:var(--ink);color:#bdb6ab;font-size:14px}footer .wrap{padding-block:20px}
+[hidden]{display:none!important}</style></head><body>
+<div class="bar"><div class="wrap"><span style="padding:12px 0">AI 앱 배우기</span></div></div>
+<header class="hero"><div class="wrap"><h1>AI 앱, 하고 싶은 일로 골라요</h1><p>앱 하나에 10분이에요. 따라 하면 결과물이 하나씩 남아요.</p></div></header>
+<main class="wrap"><h2>무엇을 하고 싶어요?</h2><div class="goals"><button type="button" aria-pressed="false" data-g="0">글을 쓰고 싶다</button><button type="button" aria-pressed="false" data-g="1">모르는 걸 찾고 싶다</button><button type="button" aria-pressed="false" data-g="2">긴 자료를 이해하고 싶다</button><button type="button" aria-pressed="false" data-g="3">그림을 만들고 싶다</button><button type="button" aria-pressed="false" data-g="4">영상을 만들고 싶다</button><button type="button" aria-pressed="false" data-g="5">노래나 목소리가 필요하다</button><button type="button" aria-pressed="false" data-g="6">발표 자료를 만들고 싶다</button><button type="button" aria-pressed="false" data-g="7">앱을 만들고 싶다</button></div>
+<h2 id="t" tabindex="-1">앱 12개 모두 보기</h2><p class="muted" id="p" style="margin-bottom:12px">처음이라면 <a href="perplexity/">Perplexity부터 해 봐요</a></p>
+<ul class="apps"><li data-id="chatgpt"><a class="card" href="chatgpt/"><b>ChatGPT</b><span class="k">대화하는 AI · 폰으로</span><span class="w">사진을 보여 주고 말로 물어보는 AI</span></a></li><li data-id="claude"><a class="card" href="claude/"><b>Claude</b><span class="k">대화하는 AI · 폰으로</span><span class="w">흩어진 메모를 보낼 글과 작은 화면으로</span></a></li><li data-id="gemini"><a class="card" href="gemini/"><b>Google Gemini</b><span class="k">그림도 그리는 AI · 폰으로</span><span class="w">말로 그림을 만들고, 말로 다시 고쳐요</span></a></li><li data-id="perplexity"><a class="card" href="perplexity/"><b>Perplexity</b><span class="k">출처 달린 AI 검색 · 폰으로</span><span class="w">답마다 출처가 붙어, 맞는지 바로 확인해요</span></a></li><li data-id="notebooklm"><a class="card" href="notebooklm/"><b>Gemini Notebook</b><span class="k">내 자료 AI · 컴퓨터로</span><span class="w">내가 넣은 자료 안에서만 답해요 (옛 이름 NotebookLM)</span></a></li><li data-id="canva"><a class="card" href="canva/"><b>Canva</b><span class="k">디자인 만드는 앱 · 폰으로</span><span class="w">말로 부탁하면 초대장·안내문 시안이 나와요</span></a></li><li data-id="gamma"><a class="card" href="gamma/"><b>Gamma</b><span class="k">발표 자료 AI · 컴퓨터로</span><span class="w">메모를 붙여 넣으면 발표 자료 한 벌이 돼요</span></a></li><li data-id="flow"><a class="card" href="flow/"><b>Google Flow</b><span class="k">AI 영상 만들기 · 컴퓨터로</span><span class="w">글 몇 줄을 4초짜리 영상으로, 매일 무료로 연습해요</span></a></li><li data-id="capcut"><a class="card" href="capcut/"><b>CapCut</b><span class="k">영상 편집 앱 · 폰으로</span><span class="w">폰으로 찍은 영상에 글자를 얹어 저장해요</span></a></li><li data-id="suno"><a class="card" href="suno/"><b>Suno</b><span class="k">노래 만드는 AI · 폰으로</span><span class="w">글 한 줄을 쓰면 가사와 목소리가 있는 노래가 돼요</span></a></li><li data-id="elevenlabs"><a class="card" href="elevenlabs/"><b>ElevenLabs</b><span class="k">글 읽어 주는 AI · 컴퓨터로</span><span class="w">써 둔 글을 사람 같은 목소리로 바꿔 들어요</span></a></li><li data-id="lovable"><a class="card" href="lovable/"><b>Lovable</b><span class="k">말로 앱 만들기 · 컴퓨터로</span><span class="w">원하는 것을 글로 쓰면 앱과 홈페이지가 돼요</span></a></li></ul><button class="btn line" id="all" type="button" hidden style="margin-top:14px">앱 모두 보기</button></main>
+<footer><div class="wrap">무료 범위와 버튼 이름은 자주 바뀌어요. 다르게 보이면 각 앱의 공식 페이지를 따라 주세요.</div></footer>
+<script>const S={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};const G=[{"l": "글을 쓰고 싶다", "a": [["claude", "흩어진 메모를 보낼 수 있는 글로 정리해요"], ["chatgpt", "말이나 사진으로 시작해 글로 받아요"]]}, {"l": "모르는 걸 찾고 싶다", "a": [["perplexity", "답에 붙은 출처를 눌러 바로 확인해요"], ["chatgpt", "글로 설명하기 어려우면 사진으로 물어봐요"]]}, {"l": "긴 자료를 이해하고 싶다", "a": [["notebooklm", "내가 넣은 자료 안에서만 답을 찾아 줘요"], ["claude", "긴 글에서 내가 할 일만 뽑아요"]]}, {"l": "그림을 만들고 싶다", "a": [["gemini", "말로 그리고, 말로 다시 고쳐요"], ["canva", "그림에 글자까지 얹어 초대장으로 완성해요"]]}, {"l": "영상을 만들고 싶다", "a": [["capcut", "폰으로 찍은 영상에 글자를 넣어요"], ["flow", "찍지 않고 글로 짧은 장면을 만들어요"]]}, {"l": "노래나 목소리가 필요하다", "a": [["suno", "글 한 줄로 노래를 만들어요"], ["elevenlabs", "써 둔 글을 목소리로 읽어 줘요"]]}, {"l": "발표 자료를 만들고 싶다", "a": [["gamma", "메모를 붙이면 발표 자료 한 벌이 나와요"], ["canva", "한 장짜리 안내문이면 이쪽이 쉬워요"]]}, {"l": "앱을 만들고 싶다", "a": [["lovable", "만들어서 친구에게 주소로 보내요"], ["claude", "나 혼자 쓸 작은 화면을 대화하다 만들어요"]]}];
+const ul=document.querySelector('.apps'),L=[...ul.children],T=document.getElementById('t'),A=document.getElementById('all'),P=document.getElementById('p'),t0=T.textContent,p0=P.innerHTML,B=[...document.querySelectorAll('[data-g]')];
+L.forEach(l=>l.w0=l.querySelector('.w').textContent);
+function mark(){let n=0;L.forEach(l=>{const on=!!S.get('apps:'+l.dataset.id);l.classList.toggle('done',on);n+=on});P.innerHTML=n?L.length+'개 중 '+n+'개 배웠어요.':p0}
+function pick(g,go){B.forEach((b,i)=>b.setAttribute('aria-pressed',i===g));const x=G[g];A.hidden=!x;T.textContent=x?x.l+': 이 앱부터':t0;
+L.forEach(l=>{const m=x&&x.a.find(q=>q[0]===l.dataset.id);l.hidden=!!x&&!m;l.querySelector('.w').textContent=m?m[1]:l.w0});
+(x?x.a.map(q=>L.find(l=>l.dataset.id===q[0])):L).forEach(l=>ul.appendChild(l));
+try{history.replaceState(null,'',x?'#'+g:location.pathname)}catch(e){}
+if(go)T.scrollIntoView({behavior:'smooth',block:'start'})}
+B.forEach((b,i)=>b.onclick=()=>pick(b.getAttribute('aria-pressed')==='true'?-1:i,true));A.onclick=()=>pick(-1,true);
+if(/^#\d+$/.test(location.hash))pick(+location.hash.slice(1));mark();addEventListener('pageshow',mark);</script></body></html>

@@ -1,0 +1,95 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Claude 처음 10분 | AI 앱 배우기</title><meta name="description" content="흩어진 메모를 보낼 글과 작은 화면으로">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>:root{--ink:#141414;--cream:#F5F1EA;--paper:#FBF8F3;--pink:#FF4FA0;--muted:#6B645C;--line:#E4DDD2;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:'Noto Sans KR',"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.bar,.hero{background:var(--ink);color:var(--cream)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700}
+.bar a{text-decoration:none;padding:12px 0}
+.hero .wrap{padding-block:24px 32px;display:grid;gap:10px}
+.hero h1{font-weight:900;font-size:clamp(28px,7vw,42px);line-height:1.3;letter-spacing:-.03em;text-wrap:balance}
+.hero p{color:#d8d2c8;font-size:16px}
+main{padding-block:8px 56px}
+h2{font-weight:900;font-size:22px;line-height:1.4;letter-spacing:-.02em;margin:36px 0 12px}
+ul.dot{margin-left:1.2em;display:grid;gap:6px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.muted{color:var(--muted);font-size:15px}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--pink);color:var(--ink);font-weight:900;font-size:17px;padding:13px 16px;text-align:center;text-decoration:none}
+.btn.line{background:transparent;border:2px solid var(--ink)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.goals button{min-height:56px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;font-size:16px;line-height:1.4}
+.goals button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.apps{list-style:none;display:grid;gap:10px}
+.apps a{display:block;text-decoration:none}
+.apps b{font-weight:900;font-size:18px}.apps .k{font-size:14px;color:var(--muted);margin-left:8px}
+.apps .w{display:block;font-size:16px}
+.apps .done b::after{content:" ✓ 배웠어요";font-size:14px;color:#b3125f}
+.steps{list-style:none;display:grid;gap:10px}
+.steps label{display:grid;grid-template-columns:30px 1fr;gap:10px;cursor:pointer}
+.steps input{width:26px;height:26px;margin-top:2px;accent-color:#d81b76}
+.steps b{font-weight:700}.see{display:block;font-size:15px;color:var(--muted);margin-top:4px}
+.copy{background:var(--ink);color:var(--cream);border-radius:12px;padding:14px;margin-top:10px;font-size:16px}
+.copy p{white-space:pre-wrap}.copy .long{max-height:230px;overflow:auto}.copy small{display:block;margin-top:8px;font-size:14px;color:#d8d2c8}
+.copy button{margin-top:10px;min-height:44px;border:0;border-radius:10px;background:var(--pink);color:var(--ink);font-weight:900;font-size:15px;padding:8px 18px}
+.stack{display:grid;gap:12px}.stack h3{font-size:17px;font-weight:900}
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+summary{min-height:52px;padding:12px 0;font-weight:700;cursor:pointer}details p{padding-bottom:14px}
+.links a{display:block;padding:10px 0;font-size:16px}
+footer{background:var(--ink);color:#bdb6ab;font-size:14px}footer .wrap{padding-block:20px}
+[hidden]{display:none!important}</style></head><body>
+<div class="bar"><div class="wrap"><a href="../">← 앱 고르기</a></div></div>
+<header class="hero"><div class="wrap"><p>대화하는 AI · Anthropic</p><h1>Claude</h1><p>흩어진 메모를 보낼 글과 작은 화면으로</p></div></header>
+<main class="wrap">
+<h2>이럴 때 좋아요</h2><ul class=dot><li>메모장에 쌓인 메모를 남에게 보낼 글로 바꾸고 싶을 때</li><li>긴 글을 붙여 넣고 내가 할 일만 뽑고 싶을 때</li><li>준비물 목록처럼 눌러 가며 쓰는 작은 화면이 필요할 때</li></ul><p class="muted" style="margin-top:10px">그림을 새로 그리는 일이 먼저라면 ChatGPT나 Gemini 페이지를 봐요.</p>
+<h2>처음 10분 따라 하기</h2><p>끝나면 남는 것: 엉킨 여행 메모가 단톡방 공지 한 편과 눌러서 체크하는 준비물 화면으로 바뀌어요.</p><p class="muted" style="margin:6px 0 12px">폰과 컴퓨터의 브라우저에서 돼요. iOS·Android 앱과 Mac·Windows 앱도 있어요. 무료 요금제가 있어요. 가입할 때 휴대폰 문자 인증을 해요. 만 18세 이상이어야 해요.</p>
+<p style="margin-bottom:12px">폰으로 따라 할 수 있어요. 가입하는 시간은 빼고 10분이에요.</p>
+<a class="btn" href="https://claude.ai" target="_blank" rel="noopener">Claude 열기</a>
+<ol class="steps" style="margin-top:14px"><li class="card"><label><input type="checkbox" data-step="1"><span><b>1. claude.ai를 열고 로그인해요. 처음이면 가입부터 해요. 폰이라면 Claude 앱으로 하면 4번 화면을 찾기 쉬워요.</b><span class="see">잘 되면: 글을 쓸 수 있는 입력창이 보여요.</span></span></label></li><li class="card"><label><input type="checkbox" data-step="2"><span><b>2. 아래 글을 통째로 복사해 입력창에 붙이고 보내요. 부탁하는 문장이 위에, 메모가 아래에 있어요.</b><span class="see">잘 되면: 날짜별 일정, 준비물, 아직 안 정한 것이 따로 나뉘어 나와요. 안 정한 것이 한눈에 보여서 누구에게 물어야 할지 알게 돼요.</span></span></label><div class="copy"><p class=long>아래 메모를 정리해 줘.
+1) 날짜별 일정
+2) 준비물
+3) 아직 안 정한 것
+메모에 없는 내용은 지어내지 말고 &#x27;미정&#x27;이라고 써 줘.
+
+[메모]
+제주 2박 3일, 셋이서
+금요일 아침 비행기, 시간은 아직
+렌터카 빌릴지 버스 탈지 못 정함
+첫날 숙소는 예약함, 둘째 날 숙소 아직
+흑돼지는 꼭 먹기
+비 오면 실내로 갈 곳 필요
+우산, 충전기, 운전면허증
+회비 얼마 걷을지
+일요일 저녁 돌아옴</p><small>글이 길어 일부만 보여요. 복사하면 전부 들어가요.</small><button type="button" data-copy>복사하기</button></div></li><li class="card"><label><input type="checkbox" data-step="3"><span><b>3. 같은 대화에 이어서 아래 문장을 보내요.</b><span class="see">잘 되면: 단톡방에 그대로 올릴 수 있는 짧은 공지가 나와요. 친구들이 답해야 할 질문이 맨 아래에 모여 있어요.</span></span></label><div class="copy"><p>이 정리로 같이 가는 친구들 단톡방에 올릴 공지를 써 줘. 8줄 안으로. 정해진 것 먼저, 친구들이 답해 줘야 할 것은 맨 아래에 질문으로 모아 줘. 말투는 편한 반말로.</p><button type="button" data-copy>복사하기</button></div></li><li class="card"><label><input type="checkbox" data-step="4"><span><b>4. 이번에는 눌러 쓰는 화면으로 바꿔 달라고 보내요. Claude는 이렇게 따로 열리는 결과물을 &#x27;아티팩트&#x27;라고 불러요.</b><span class="see">잘 되면: 컴퓨터에서는 대화 옆에 준비물 화면이 열려요. 폰 앱에서는 Artifacts 탭에서 볼 수 있어요.</span></span></label><div class="copy"><p>위 준비물과 아직 안 정한 것을, 하나씩 눌러서 체크할 수 있는 화면으로 만들어 줘. 아티팩트로 만들어 줘. 폰에서 보기 좋게 글씨는 크게, 날짜별로 묶어 줘.</p><button type="button" data-copy>복사하기</button></div></li><li class="card"><label><input type="checkbox" data-step="5"><span><b>5. 마음에 안 드는 곳을 말로 고쳐요. 예를 들면 이렇게 보내요.</b><span class="see">잘 되면: 같은 화면이 고친 모습으로 다시 나와요. 직접 만지지 않고 말로만 고칠 수 있어요.</span></span></label><div class="copy"><p>준비물에 &#x27;상비약&#x27;과 &#x27;보조 배터리&#x27;를 더해 줘. 아직 안 정한 것은 맨 위로 올려 줘.</p><button type="button" data-copy>복사하기</button></div></li><li class="card"><label><input type="checkbox" data-step="6"><span><b>6. 만든 화면을 나중에 다시 보고 싶으면 claude.ai/artifacts 를 열어요.</b><span class="see">잘 되면: 지금까지 만든 아티팩트가 한곳에 모여 있어요. 여행 전날 다시 찾느라 대화를 뒤지지 않아도 돼요.</span></span></label></li></ol>
+<button class="btn line" id="done" type="button" aria-pressed="false" style="margin-top:16px">배웠어요</button>
+<h2>복사해 쓸 문장</h2><p class="muted" style="margin-bottom:12px">[대괄호] 안만 내 이야기로 바꿔요.</p><div class="stack"><div class="card"><h3>흩어진 메모를 한 장으로 모을 때</h3><div class="copy"><p>아래 메모를 정리해 줘.
+1) 정해진 것
+2) 내가 할 일
+3) 아직 안 정한 것
+메모에 없는 내용은 지어내지 말고 &#x27;미정&#x27;이라고 써 줘.
+
+[메모를 여기에 붙여 넣기]</p><button type="button" data-copy>복사하기</button></div><p class="muted" style="margin-top:10px">갈래가 내 일과 안 맞으면 1) 2) 3) 이름만 바꿔요. 장보기라면 &#x27;살 것 / 집에 있는 것 / 확인할 것&#x27;처럼요.</p></div><div class="card"><h3>긴 안내문에서 내 할 일만 뽑을 때</h3><div class="copy"><p>아래 글에서 내가 해야 하는 일만 뽑아 줘. 한 줄에 하나씩 &#x27;언제까지 / 무엇을 / 어디에&#x27; 순서로 써 줘. 글에 날짜가 없으면 &#x27;날짜 없음&#x27;이라고 써 줘. 맨 위에는 가장 급한 것 하나를 따로 적어 줘.
+
+[긴 글을 여기에 붙여 넣기]</p><button type="button" data-copy>복사하기</button></div><p class="muted" style="margin-top:10px">너무 많이 나오면 &#x27;이번 주 안에 할 것만&#x27;을 덧붙여요. 날짜와 금액은 원래 글과 한 번 맞춰 봐요.</p></div><div class="card"><h3>정리한 것을 눌러 쓰는 화면으로 바꿀 때</h3><div class="copy"><p>아래 목록을 하나씩 눌러서 체크할 수 있는 화면으로 만들어 줘. 아티팩트로 만들어 줘. 폰에서 보기 좋게 글씨는 크게, [묶는 기준: 날짜별 / 방별 / 가게별]로 묶어 줘.
+
+[목록을 여기에 붙여 넣기]</p><button type="button" data-copy>복사하기</button></div><p class="muted" style="margin-top:10px">화면 대신 글로만 오면 &#x27;대화 옆에 따로 열리는 아티팩트로 다시 만들어 줘&#x27;라고 한 번 더 말해요.</p></div></div>
+<h2>자주 막히는 곳</h2><div class="stack"><details><summary>화면이 따로 안 열리고 글로만 나와요.</summary><p>먼저 &#x27;아티팩트로 만들어 줘&#x27;를 넣어 다시 부탁해요. 그래도 안 되면 설정(Settings)의 Capabilities에서 &#x27;Cloud code execution and file creation&#x27;이 켜져 있는지 봐요. 공식 도움말에 아티팩트는 이 항목이 켜져 있어야 한다고 적혀 있어요.</p></details><details><summary>쓰다가 한도에 걸렸다는 안내가 나와요.</summary><p>고장이 아니에요. 무료는 5시간 단위와 일주일 단위로 쓸 수 있는 양이 정해져 있어요. 설정(Settings)의 Usage에서 얼마나 썼는지 볼 수 있어요. 급한 일이면 기다리는 동안 손으로 할 수 있는 일부터 해요.</p></details><details><summary>메모에 없는 내용이 들어갔어요.</summary><p>부탁하는 글에 &#x27;메모에 없는 내용은 지어내지 말고 미정이라고 써 줘&#x27;가 빠졌는지 봐요. 들어 있는데도 그러면 &#x27;메모에 없는 것은 모두 빼고 다시 써 줘&#x27;라고 보내요. 날짜와 돈은 보내기 전에 내 눈으로 한 번 확인해요.</p></details><details><summary>대화가 길어지니 답이 느리고 한도가 빨리 줄어요.</summary><p>공식 도움말에 긴 대화일수록 쓰는 양이 늘어난다고 적혀 있어요. 다른 메모를 정리할 때는 새 대화를 열어요. 한도를 아끼면 하루에 정리할 수 있는 메모가 늘어요.</p></details></div>
+<h2>무료로 되는 범위</h2><div class="stack"><div class="card"><h3>돼요</h3><ul class=dot><li>웹, 컴퓨터 앱, 폰 앱에서 대화하기</li><li>아티팩트 만들기</li><li>웹 검색, 파일 만들기</li><li>프로젝트 5개까지</li></ul></div><div class="card"><h3>안 돼요</h3><ul class=dot><li>상위 모델 쓰기 (무료는 Sonnet과 Haiku만)</li><li>Research (여러 자료를 찾아 보고서로 묶는 기능)</li><li>일을 맡겨 두고 예약하기</li><li>Claude Code, Claude in Chrome</li></ul></div></div><p style="margin-top:12px">무료는 5시간 단위와 일주일 단위로 쓸 수 있는 양이 정해져 있어요. 정확한 횟수는 공식 글에 숫자로 나와 있지 않고, 사람이 몰리는 정도에 따라 달라질 수 있어요. 요금표는 바뀔 수 있으니 결제 전에 공식 요금 페이지를 다시 봐요.</p>
+<h2>조심할 것</h2><p>주민등록번호, 계좌번호, 비밀번호, 남의 이름과 연락처는 지우거나 바꿔서 붙여요. 내 대화를 AI 개선에 쓰게 할지는 개인정보 설정에서 내가 정할 수 있어요.</p>
+<h2>비슷한 앱과 다른 점</h2><div class="stack"><div class="card"><h3>ChatGPT</h3><p>그림을 새로 만들어야 할 때요. ChatGPT 공식 요금표에는 무료에도 &#x27;제한된 이미지 만들기&#x27;가 적혀 있어요.</p></div><div class="card"><h3>Gemini</h3><p>Google 지도나 YouTube 같은 Google 서비스와 이어서 쓰고 싶을 때요. Gemini 공식 소개에 이 연결이 나와 있어요.</p></div></div>
+<h2>더 배우고 싶다면</h2><div class='links card'><a href="../../class/02/">Claude 교실 2강 · 가입이랑 요금제</a><a href="../../class/04/">Claude 교실 4강 · 첫 일 하나 맡겨 보기</a><a href="../../class/09/">Claude 교실 9강 · 프로젝트와 지침</a></div>
+<h2>공식 페이지</h2><div class="links card"><a href="https://claude.com/pricing" target="_blank" rel="noopener">Claude 요금 페이지</a><a href="https://support.claude.com/en/articles/8114491-get-started-with-claude" target="_blank" rel="noopener">Claude 시작하기 (공식 도움말)</a><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them" target="_blank" rel="noopener">아티팩트란 무엇인가요 (공식 도움말)</a><a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work" target="_blank" rel="noopener">사용 한도는 어떻게 도나요 (공식 도움말)</a><a href="https://support.claude.com/en/articles/8287232-verify-your-phone-number" target="_blank" rel="noopener">휴대폰 번호 인증 (공식 도움말)</a><a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training" target="_blank" rel="noopener">내 대화가 학습에 쓰이나요 (개인정보 안내)</a></div><p class="muted" style="margin-top:8px">2026-12-03에 확인했어요.</p>
+<a class="btn" style="margin-top:32px" href="../gemini/">다음 앱: Google Gemini</a></main>
+<footer><div class="wrap">무료 범위와 버튼 이름은 자주 바뀌어요. 다르게 보이면 각 앱의 공식 페이지를 따라 주세요.</div></footer>
+<script>const S={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};const ID="claude";const d=document.getElementById('done');
+const show=()=>{const on=!!S.get('apps:'+ID);d.setAttribute('aria-pressed',on);d.textContent=on?'배웠어요 ✓ (누르면 취소)':'다 했으면 눌러요: 배웠어요'};
+d.onclick=()=>{S.set('apps:'+ID,S.get('apps:'+ID)?'':'1');show()};show();
+document.querySelectorAll('[data-step]').forEach(c=>{const k='apps:'+ID+':'+c.dataset.step;c.checked=!!S.get(k);c.onchange=()=>S.set(k,c.checked?'1':'')});
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const p=b.parentNode.querySelector('p');let ok=false;
+try{await navigator.clipboard.writeText(p.textContent);ok=true}catch(e){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(_){}}
+b.textContent=ok?'복사됐어요':'글을 길게 눌러 복사해 주세요';setTimeout(()=>b.textContent='복사하기',2000)});</script></body></html>
