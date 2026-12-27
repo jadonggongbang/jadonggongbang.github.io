@@ -284,11 +284,22 @@ footer p{margin:0 0 6px}
 .later .tell{margin-top:8px;color:#47474c}
 .loaded{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-weight:700}
 .loaded span{flex:1}
-.which{display:block;width:100%;margin-top:10px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:14px;text-align:left}
-.which b{display:block;font-size:17px}
-.which span{display:block;font-size:14px;color:#47474c}
-#ask h2{font-size:20px;outline:0}
-#ask p{margin:6px 0 4px}
+.wide{width:100%;margin-top:10px}
+.got{margin:14px 0;padding:14px;border-radius:16px;background:#fff1ea}
+.got b{display:block;font-size:19px;line-height:1.35}
+.got p{margin:4px 0 0;font-size:15px;color:#47474c}
+.got .btn{width:100%;margin-top:10px}
+.got .two{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+.got .two button{min-height:44px;padding:0;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#friends{width:min(560px,calc(100vw - 24px))}
+#friends label{display:block;font-weight:600}
+#friends textarea{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1.5px solid #8b8b91;border-radius:12px;font:inherit;font-size:16px;line-height:1.4;resize:vertical;overflow-wrap:anywhere;word-break:break-all;-webkit-user-select:text;user-select:text}
+.fread,.fmiss{margin:10px 0 0;font-weight:700}
+.fmiss{margin-top:4px;font-weight:500;color:#47474c}
+#fOut{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#fListT{margin:18px 0 0;font-size:16px}
+#fList{margin-top:8px}
+#fList b span{display:inline;font-size:inherit;color:inherit}
 dialog{width:min(440px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:16px;border:0;border-radius:18px;color:inherit;overflow:auto}
 dialog::backdrop{background:rgba(23,23,26,.6)}
 .dh{display:flex;justify-content:space-between;align-items:center;margin:-6px -6px 6px 0}
@@ -433,6 +444,13 @@ footer .reset{margin:4px 0 0;padding:0}
   </section>
 
   <section id="my" aria-label="내 연차 관리하기" hidden>
+    <div class="got" id="got" role="status" hidden>
+      <b>받은 계획이 있어요</b>
+      <p id="gotDays"></p>
+      <button class="btn main" id="gotMatch" type="button">이 계획이랑 맞춰 보기</button>
+      <p id="gotTip"></p>
+      <div class="two"><button id="gotUse" type="button">내 계획으로 불러오기</button><button id="gotNo" type="button">닫기</button></div>
+    </div>
     <div class="total">
       <label for="totalB">내 연차, 모두 몇 개예요?</label>
       <select id="totalB"></select>
@@ -479,6 +497,7 @@ footer .reset{margin:4px 0 0;padding:0}
           <button class="btn" id="link" type="button">계획 링크 복사</button>
         </div>
         <p class="tell" id="linkMsg" role="status"></p>
+        <p class="tell" id="linkSee">링크를 받은 사람은 내가 쉬는 날짜와 시간, 전체 연차 개수, 회사 휴무일, 못 쉬는 날을 볼 수 있어요.</p>
         <input class="url" id="linkText" readonly hidden aria-label="계획 링크">
         <div class="gc" id="gc">
           <button class="btn" id="gcOpen" type="button" aria-expanded="false" aria-controls="gcBox">구글 캘린더에 담기</button>
@@ -490,6 +509,7 @@ footer .reset{margin:4px 0 0;padding:0}
           </div>
         </div>
         <div class="acts" id="emptyActs"><button class="btn" id="goRec" type="button">명당 추천받기</button></div>
+        <button class="btn wide" id="friendOpen" type="button">친구랑 쉬는 날 맞추기</button>
         <button class="reset" id="reset" type="button"></button>
       </div>
     </div>
@@ -542,6 +562,7 @@ footer .reset{margin:4px 0 0;padding:0}
     <ul>
       <li>구글 캘린더 ‘열기’: 일정 제목(연차, 반차 등)과 날짜, 연차 쓰는 날을 주소에 담아 구글 화면을 엽니다. 이 내용은 화면이 열릴 때 구글에 전해지고, 그 뒤는 구글의 개인정보처리방침을 따릅니다. 전체 연차와 남은 연차 개수는 넣지 않습니다. ‘주소 복사’로 복사한 주소에도 같은 내용이 들어 있습니다.</li>
       <li>계획 링크 복사: 링크에 전체 연차 개수, 쉬는 날짜와 시간, 회사 휴무일, 못 쉬는 날이 들어 있습니다. 링크를 받은 사람은 이 내용을 볼 수 있습니다. 링크를 열 때 계획 부분은 웹 서버로 보내지 않습니다.</li>
+      <li>친구랑 쉬는 날 맞추기: 받은 계획 링크는 이 창에서 날짜를 맞추는 데에만 쓰고 저장하지 않습니다. 창을 닫으면 지워집니다. ‘내 계획으로 불러오기’를 누르면 그때부터 내 계획으로 기기에 남습니다.</li>
       <li>공유하기, 그림으로 저장, 글로 복사: 화면에 나온 추천이나 계획이 담깁니다. 내 계획이면 전체 연차와 남은 연차 개수도 들어갑니다. 고른 앱이나 붙여 넣은 곳으로 전해집니다.</li>
     </ul>
     <p>웹 주소로 앱을 열면, 페이지를 맡겨 둔 깃허브(GitHub)가 보안을 위해 접속한 인터넷 주소(IP)를 기록합니다. 연차 계획은 여기에 들어가지 않습니다.</p>
@@ -564,12 +585,23 @@ footer .reset{margin:4px 0 0;padding:0}
   <button class="btn" id="pDone" type="button">닫기</button>
 </dialog>
 
-<dialog id="ask" aria-labelledby="askTitle">
-  <h2 id="askTitle" tabindex="-1" autofocus>어느 계획을 쓸까요?</h2>
-  <p>링크에 담긴 계획과 여기 적어 둔 계획이 달라요. 고른 계획만 여기에 남아요.</p>
-  <button class="which" id="useLink" type="button"><b>링크에 담긴 계획</b><span id="askLink"></span></button>
-  <button class="which" id="useMine" type="button"><b>여기 적어 둔 계획</b><span id="askMine"></span></button>
+<dialog id="friends" aria-labelledby="fTitle">
+  <div class="dh"><h2 id="fTitle" tabindex="-1" autofocus>친구랑 쉬는 날 맞추기</h2><button type="button" id="fClose" aria-label="닫기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
+  <p class="fread" id="fGot" hidden></p>
+  <label id="fLab" for="fText">받은 계획 링크를 붙여 넣으세요. 카톡 글을 통째로 넣어도 돼요.</label>
+  <textarea id="fText" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+  <div role="status"><p class="fread" id="fRead"></p><p class="fmiss" id="fMiss"></p></div>
+  <div id="fOut" hidden>
+    <p class="say" id="fSay"></p>
+    <p class="note" id="fNote"></p>
+    <div id="fCals"></div>
+    <ul class="legend" id="fLegend"><li><i class="u"></i>연차 쓰는 날</li><li><i></i>원래 쉬는 날</li></ul>
+    <h3 id="fListT"></h3>
+    <ul class="list" id="fList"></ul>
+  </div>
+  <p class="tell">받은 계획은 저장하지 않아요. 이 창을 닫으면 지워져요.</p>
 </dialog>
+
 
 <script>
 "use strict";
@@ -769,14 +801,14 @@ function months(segs, part, had) {      // had: 추천 달력에 옅게 보여 �
     for (let n = first; n <= to; n++) {
       const w = segs.find(w => n >= w.s && n <= w.e), use = !!w && w.use.includes(n), h = part && part.get(n) || 0;
       const old = !w && had && had.some(w => n >= w.s && n <= w.e), mine = !w && !!had && my.plan.has(n);
-      cells.push({ d: n - first + 1, old, mine, on: !!w, use, h, s: !!w && n === w.s, e: !!w && n === w.e, label: h ? unit(h) : mine ? "넣은 날" : !w ? "" : use ? "연차" : HOL.has(n) ? HOL.get(n).short : my.comp.has(n) ? "휴무" : "주말" });
+      cells.push({ d: n - first + 1, old, mine, on: !!w, use, h, s: !!w && n === w.s, e: !!w && n === w.e, label: h ? unit(h) : mine ? "넣은 날" : !w ? "" : use ? (w.tag ? w.tag(n) : "연차") : HOL.has(n) ? HOL.get(n).short : !w.tag && my.comp.has(n) ? "휴무" : "주말" });
     }
     return { title: (c.y !== YEAR ? c.y + "년 " : "") + c.m + "월", lead: parts(first).w, cells };
   });
 }
-function drawCals(ms) {
-  $("cals").className = "cals" + (ms.length > 1 ? " many" : "") + (ms.length > 4 ? " six" : "");
-  $("cals").replaceChildren(...ms.map(m => {
+function drawCals(ms, box = $("cals")) {
+  box.className = "cals" + (ms.length > 1 ? " many" : "") + (ms.length > 4 ? " six" : "");
+  box.replaceChildren(...ms.map(m => {
     const cal = el("div", "cal"), g = el("div", "grid"), pick = k => m.cells.filter(c => c[k]).map(c => c.d + "일").join(", ");
     g.setAttribute("role", "img");
     g.setAttribute("aria-label", m.title + " 달력. 쉬는 날 " + pick("on") + (pick("use") ? ". 연차 쓰는 날 " + pick("use") : "") + (pick("mine") ? ". 이미 넣은 날 " + pick("mine") : ""));
@@ -1052,27 +1084,33 @@ const linkBase = () => MINE ? SITE : location.href.split(/[?#]/)[0];      // 앱
 const canLink = window.top === window.self && /^(https?|file):$/.test(location.protocol) && !(MINE && !SITE);        // 다른 쪽 안에 끼워진 창에서는 주소를 쓸 수 없어요
 const hasMine = () => my.plan.size + my.comp.size + my.busy.size > 0;
 const brief = o => { const d = o.plan.map(([n]) => n).sort((a, b) => a - b); return d.length ? d.slice(0, 3).map(n => md(n)).join(", ") + (d.length > 3 ? " 등 " + d.length + "일" : "") + ". 전체 " + count(o.total) + " 중 " + count(o.plan.reduce((h, x) => h + x[1], 0)) : "아직 고른 날 없음"; };
-let asked = null;
-function useLink(o) { const old = hasMine() ? snap() : null; fill({ ...snap(), ...o }); touched(); back = old; loaded = old ? "링크에 담긴 계획으로 바꿨어요." : "링크에 담긴 계획을 불러왔어요."; }
-/* 링크로 열었는지 봐요. 읽은 뒤에는 주소를 비워서, 새로 고쳐도 그 뒤에 고친 계획이 덮이지 않게 해요 */
+let got = "";      // 링크로 받은 계획. 저장하지 않고, 누르기 전에는 내 계획을 건드리지 않아요
+function useLink(o) { const old = hasMine() ? snap() : null; fill({ ...snap(), ...o }); touched(); back = old; loaded = old ? "받은 계획으로 바꿨어요." : "받은 계획을 불러왔어요."; }
+/* 링크로 열었는지 봐요. 친구가 나와 똑같은 날을 골랐을 수도 있어서, 똑같은 계획이어도 알려 줘요 */
 function readLink() {
   const hash = location.hash, o = unpack(hash); if (!hash.startsWith("#p")) return false;
-  try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) {}
-  if (!o) return false;
-  if (!hasMine()) useLink(o); else if (pack() !== hash) { asked = o; $("askLink").textContent = brief(o); $("askMine").textContent = brief(snap()); }
-  return true;
+  if (!o) { dropHash(); return false; }
+  got = hash; return true;
 }
-function ask() { if (asked && !$("ask").open) $("ask").showModal(); }
-$("useLink").onclick = () => { useLink(asked); $("ask").close(); home(); go("my"); };
-$("useMine").onclick = () => $("ask").close();
-$("ask").onclose = () => { asked = null; };
+function dropHash() { try { history.replaceState(history.state, "", location.href.split("#")[0]); } catch (e) {} }
+function drawGot() {
+  $("got").hidden = !got; if (!got) return;
+  const o = unpack(got), d = o.plan.map(([n]) => n).sort((a, b) => a - b), mine = my.plan.size > 0, twin = pack() === got;
+  put($("gotDays"), d.length ? "연차 쓰는 날: " + d.slice(0, 4).map(n => md(n)).join(", ") + (d.length > 4 ? " 등 " + d.length + "일" : "") : "아직 연차를 넣지 않은 계획이에요.");
+  $("gotMatch").textContent = mine ? "이 계획이랑 맞춰 보기" : "어느 날 쉬면 겹치는지 보기";
+  $("gotUse").hidden = twin; $("gotTip").textContent = twin && mine ? "내 계획과 똑같은 계획이에요." : mine ? "내 계획은 그대로 있어요." : "내 연차를 넣으면 같이 쉬는 날을 찾아 줘요." + (IN_APP ? " 사파리나 크롬에 적어 둔 계획이 있으면, 받은 글을 복사해 거기서 ‘친구랑 쉬는 날 맞추기’에 붙여 넣으세요." : " 아래 달력에서 날짜를 누르면 돼요.");
+}
+const closeGot = () => { got = ""; dropHash(); drawMy(); };
+$("gotMatch").onclick = () => openFriends(got);
+$("gotUse").onclick = () => { useLink(unpack(got)); got = ""; dropHash(); st.sel = null; st.tip = ""; home(); go("my"); };
+$("gotNo").onclick = closeGot;
 $("back").onclick = () => { fill(back); touched(); st.sel = null; st.tip = ""; home(); go("my"); };
-onhashchange = () => { if (readLink()) { st.sel = null; st.tip = ""; home(); go("my"); ask(); } };
+onhashchange = () => { if (readLink()) { st.sel = null; st.tip = ""; home(); go("my"); scrollTo(0, 0); } };
 function drawLink() {
-  drawLose(); $("loaded").hidden = !loaded; $("loadedText").textContent = loaded; $("back").hidden = !back;
-  const has = my.plan.size > 0, code = copied && pack(); $("later").hidden = !(IN_APP && canLink && has); $("linkMsg").hidden = !has; $("linkText").hidden = true;
-  $("linkMsg").textContent = !copied ? (IN_APP && canLink ? "이 창에 적은 계획은 사파리나 크롬에서 보이지 않아요. 복사한 링크를 열면 그대로 나와요." : "이 계획이 그대로 열리는 링크예요. 카톡이나 메모에 넣어 두세요.")
-    : copied === code ? "복사했어요. 카톡 ‘나와의 채팅’이나 메모에 붙여 넣으세요. 계획을 고치면 링크도 다시 복사해 주세요." : "계획이 바뀌었어요. 링크를 다시 복사해 주세요.";
+  drawLose(); drawGot(); $("loaded").hidden = !loaded; $("loadedText").textContent = loaded; $("back").hidden = !back;
+  const has = my.plan.size > 0, code = copied && pack(); $("later").hidden = !(IN_APP && canLink && has); $("linkMsg").hidden = !has; $("linkSee").hidden = !has || !canLink; $("linkText").hidden = true;
+  $("linkMsg").textContent = !copied ? (IN_APP && canLink ? "이 창에 적은 계획은 사파리나 크롬에서 보이지 않아요. 복사한 링크를 열고 ‘내 계획으로 불러오기’를 누르면 그대로 나와요." : "친구에게 보내면 같이 쉬는 날을 맞춰 볼 수 있어요. 나에게 보내 두면 나중에 다시 불러올 수 있어요.")
+    : copied === code ? "복사했어요. 카톡에 붙여 넣으세요. 계획을 고치면 링크도 다시 복사해 주세요." : "계획이 바뀌었어요. 링크를 다시 복사해 주세요.";
 }
 $("link").onclick = async () => {
   if (!canLink) { $("linkMsg").textContent = "이 창에서는 링크를 만들 수 없어요. 그림으로 저장해 두세요."; return; }
@@ -1110,6 +1148,59 @@ function drawGc() {
   }));
 }
 $("gcOpen").onclick = () => { gcOn = !gcOn; drawGc(); };
+
+/* ---------- 같이 쉬는 날 ----------
+   받은 계획은 이 창 안에서만 써요. 내 계획(my)과 저장한 내용은 읽기만 하고 고치지 않아요 */
+const person = o => ({ total: o.total, plan: new Map(o.plan), comp: new Set(o.comp), busy: new Set(o.busy) });
+const offFor = (p, n) => (!p.busy.has(n) && (isRed(n) || p.comp.has(n))) || p.plan.get(n) === FULL;      // 하루를 다 쉬는 날만. 못 쉬는 날과 휴무일은 그 사람 것만
+/* 붙여 넣은 글에서 계획 링크만 골라요. 못 읽은 링크는 몇 번째인지 적고, 같은 링크는 한 명으로 세요 */
+function readFriends(text) {
+  const mine = pack(), codes = [], at = [], bad = [], all = text.match(/#p\d\d[\w-]*/g) || []; let same = false, own = false;
+  all.forEach((t, i) => { const c = [t, t.replace(/[-_]+$/, "")].find(x => unpack(x)); if (!c) bad.push(i + 1); else if (codes.includes(c)) same = true; else { codes.push(c); at.push(i + 1); } });
+  if (codes.length > 1 && codes.includes(mine)) { own = true; const i = codes.indexOf(mine); codes.splice(i, 1); at.splice(i, 1); }      // 단체 대화방에 내가 보낸 링크
+  return { friends: codes.map(c => person(unpack(c))), at, bad, all: all.length, same, own, twin: codes[0] === mine };
+}
+/* runs: 평일이 하루라도 끼어 모두 쉬는 구간, 긴 것부터. 주말과 공휴일만 겹치는 것은 빼요
+   hints: 겹치는 날이 없을 때, 한 사람만 하루를 쓰면 모두 쉬는 날 */
+function together(people) {
+  const all = n => people.every(p => offFor(p, n)), runs = [], hints = [];
+  const run = (n, ok) => { let s = n, e = n; while (s > JAN1 && ok(s - 1)) s--; while (ok(e + 1)) e++; return { s, e, len: e - s + 1 }; };
+  for (let n = JAN1; n <= LAST; n++) if (!isRed(n) && all(n)) { const l = runs[runs.length - 1]; if (l && n <= l.e) l.use.push(n); else runs.push({ ...run(n, all), use: [n] }); }
+  const next = runs.filter(w => w.e >= TODAY).sort((a, b) => b.len - a.len || a.s - b.s);
+  if (!next.length) for (let n = FIRST; n <= LAST; n++) if (!isRed(n)) {
+    const not = people.filter(p => !offFor(p, n)), p = not[0]; if (not.length !== 1 || p.busy.has(n)) continue;
+    let used = -(p.plan.get(n) || 0); for (const h of p.plan.values()) used += h;
+    if (p.total - used >= FULL) hints.push({ ...run(n, d => d === n || all(d)), n, who: people.indexOf(p) });
+  }
+  return { runs: next, hints: hints.sort((a, b) => b.len - a.len || a.n - b.n) };
+}
+function drawFriends() {
+  const text = $("fText").value, f = readFriends(text), k = f.friends.length, me = person(snap()), out = $("fOut"), li = (b, t) => { const e = el("li"), row = el("div", "row"), d = el("div"); d.append(typeof b === "string" ? put(el("b"), b) : el("b"), put(el("span"), t)); if (typeof b !== "string") d.firstChild.append(el("span", "nw", b[0]), " ", el("span", "nw", b[1])); row.append(d); e.append(row); return e; };
+  $("fRead").textContent = k ? "나까지 " + (k + 1) + "명의 계획을 읽었어요." + (my.plan.size ? "" : " 내 계획은 아직 비어 있어요.") : text.trim() && !f.bad.length ? "계획 링크를 찾지 못했어요. ‘계획 링크 복사’로 만든 링크를 넣어 주세요." : "";
+  $("fMiss").textContent = [f.bad.length ? (f.all > 1 ? f.bad.map(i => i + "번째").join(", ") + " 링크는" : "링크를") + " 읽지 못했어요. 다시 받아 주세요." : "", f.same ? "같은 링크는 한 명으로 셌어요." : "", f.own ? "내 계획과 똑같은 링크는 나로 셌어요." : "", f.twin ? "내 계획과 똑같은 링크예요. 내 링크를 넣었다면 받은 링크로 바꿔 주세요." : ""].filter(Boolean).join(" ");
+  $("fRead").hidden = !$("fRead").textContent; $("fMiss").hidden = !$("fMiss").textContent; out.hidden = !k; if (!k) return;
+  const people = [me, ...f.friends], { runs, hints } = together(people), w = runs[0], a = el("span", "a"), b = el("span", "b"), name = i => !i ? "내가" : k === 1 ? "친구가" : f.at[i - 1] + "번째 링크를 보낸 사람이";
+  $("fCals").hidden = $("fLegend").hidden = !w;
+  if (w) {
+    a.append(el("mark", "", k === 1 ? "둘이" : k + 1 + "명이"), " 같이"); b.append(el("mark", "", w.len + "일"), " 쉬어요"); $("fSay").replaceChildren(a, " ", b); put($("fNote"), range(w));
+    const tag = n => people.some(p => p.plan.has(n)) ? "연차" : "휴무"; drawCals(months([...runs].sort((x, y) => x.s - y.s).map(x => ({ ...x, tag }))), $("fCals"));
+    $("fListT").textContent = "같이 쉬는 다른 날"; $("fList").replaceChildren(...runs.slice(1).map(x => li(range(x), x.len + "일")));
+  } else {
+    a.textContent = "연차로 겹치는 날이 없어요."; $("fSay").replaceChildren(a); $("fNote").textContent = "주말과 공휴일에만 같이 쉬어요." + (hints.length ? "" : " 한 사람만 하루 더 써서 맞출 수 있는 날도 없어요.");
+    $("fListT").textContent = "한 사람만 하루 쓰면 같이 쉬어요"; $("fList").replaceChildren(...hints.slice(0, 3).map(h => li([name(h.who), md(h.n) + " 하루 쓰면 " + h.len + "일"], h.len > 1 ? range(h) : mdw(h.n))));
+  }
+  $("fListT").hidden = $("fList").hidden = !$("fList").children.length;
+}
+const clearFriends = () => { $("fText").value = ""; $("fCals").replaceChildren(); $("fList").replaceChildren(); drawFriends(); };
+function openFriends(code) {
+  clearFriends(); $("fText").hidden = $("fLab").hidden = !!code; $("fGot").hidden = !code;
+  if (code) { $("fGot").textContent = "받은 계획이랑 맞춰 봤어요."; $("fText").value = code; drawFriends(); $("fMiss").hidden = true; $("fRead").hidden = my.plan.size > 0; if (!my.plan.size) $("fRead").textContent = "내 연차를 넣으면 같이 쉬는 날을 찾아 줘요."; }
+  $("friends").showModal(); $("friends").scrollTop = 0;
+}
+$("friendOpen").onclick = () => openFriends("");
+$("fText").oninput = e => { drawFriends(); if (e.inputType === "insertFromPaste") $("fText").blur(); };      // 붙여 넣으면 자판을 내려 결과가 보이게
+$("fClose").onclick = () => $("friends").close();
+$("friends").onclose = clearFriends;
 
 /* ---------- 두 갈래 오가기 ---------- */
 /* 뒤로 가기: 열린 창이 있으면 창만 닫고, 추천에서 관리로 갔으면 추천으로 돌아와요. 추천에서 한 번 더 누르면 앱을 나가요.
@@ -1254,12 +1345,12 @@ for (const d of [$("sheet"), $("policy")]) { d.onclick = e => { if (e.target ===
 function home() {
   if (my.plan.size) { const soon = sortedPlan().find(n => n >= TODAY); st.view = parts(soon == null ? sortedPlan()[0] : soon).m; } else if (parts(TODAY).y === YEAR) st.view = parts(TODAY).m;
 }
-if (IN_APP && canLink) { $("link").classList.add("main"); $("later").append($("link"), $("linkMsg"), $("linkText")); }      // 인스타나 카톡 안에서는 달력 바로 아래에
+if (IN_APP && canLink) { $("link").classList.add("main"); $("later").append($("link"), $("linkMsg"), $("linkSee"), $("linkText")); }      // 인스타나 카톡 안에서는 달력 바로 아래에
 try { fill(JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { fill({}); }
 addEventListener("storage", e => { if (e.key === KEY) sync(); }); addEventListener("pageshow", e => { if (e.persisted) sync(); }); document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });
 const linked = readLink(), was = now1(); home();
 if (was.dlg) { popping = true; history.back(); }      // 창을 연 채 새로 고쳤으면 창은 닫힌 채로, 보던 화면은 그대로
-go(linked || (was.up ? was.tab === "my" : my.plan.size) ? "my" : "rec", true); ask();
+go(linked || (was.up ? was.tab === "my" : my.plan.size) ? "my" : "rec", true);
 </script>
 </body>
 </html>
