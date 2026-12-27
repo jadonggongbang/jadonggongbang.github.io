@@ -80,7 +80,7 @@ legend{padding:0;margin:0;font-size:18px;font-weight:700;line-height:35px}
 .inl::after{content:"";display:inline-block;width:7px;height:7px;margin:0 3px 4px 6px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .inl select{position:absolute;left:0;top:50%;width:100%;min-width:48px;height:44px;margin-top:-22px;opacity:0;font-size:16px;overflow:hidden;contain:paint}
 .inl:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
-.pick{display:flex;gap:8px;align-items:center}
+.pick{position:relative;display:flex;gap:8px;align-items:center}
 .step{flex:none;width:48px;height:52px;border-radius:12px;border:1.5px solid var(--ink);display:grid;place-items:center}
 .step:disabled{border-color:var(--line);color:#a5a5ab;cursor:default}
 .nums{position:relative;flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px;margin:-4px 0}
@@ -324,8 +324,18 @@ footer .reset{margin:4px 0 0;padding:0}
 .xl .acts .btn{flex:1 1 100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 
-@media (min-width:410px){.nums span{min-width:55px}}
+/* 폰: 온전히 들어가는 개수(--k)만 보이게 칸을 나누고, 밀어도 숫자 단위로 멈춰요. 뒤에 더 있는 것은 아래 막대로 알려요 */
+.bar{display:none}
+@media (max-width:699px){
+  .nums{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--k,4) - 1)*6px)/var(--k,4));scroll-snap-type:x mandatory;scroll-padding:0 4px;overscroll-behavior-x:contain}
+  .nums label{scroll-snap-align:start}
+  .nums span{min-width:0;padding:0}
+  .modes{margin-top:18px}
+  .bar{display:block;position:absolute;left:60px;right:60px;bottom:-8px;height:3px;border-radius:2px;background:var(--soft);overflow:hidden;pointer-events:none}
+  .bar b{position:absolute;top:0;bottom:0;border-radius:2px;background:#8b8b91}
+}
 @media (min-width:700px){
+  .nums span{min-width:55px}
   .wrap{max-width:640px}
   .pick{align-items:flex-start}
   .nums{flex-wrap:wrap;overflow:visible}
@@ -337,7 +347,7 @@ footer .reset{margin:4px 0 0;padding:0}
   .tabs{width:400px}
   #rec{display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:64px;align-items:start;margin-top:18px}
   .nums{display:grid;grid-template-columns:repeat(5,1fr);padding:0;margin:0}
-  .nums span{width:100%;min-height:48px}
+  .nums span{width:100%;min-width:0;min-height:48px}
   .step{height:48px}
   .modes{margin:16px 0 22px}
   .say .a{font-size:26px}
@@ -382,6 +392,7 @@ footer .reset{margin:4px 0 0;padding:0}
           <button class="step" id="minus" type="button" aria-label="쓸 연차 하나 줄이기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/></svg></button>
           <div class="nums" id="nums"></div>
           <button class="step" id="plus" type="button" aria-label="쓸 연차 하나 늘리기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg></button>
+          <i class="bar" id="bar" aria-hidden="true" hidden><b></b></i>
         </div>
       </fieldset>
       <div class="modes" role="group" aria-label="쉬는 방식">
@@ -711,9 +722,9 @@ function fitPpogi() {
   if (best.w < 36) { img.hidden = true; img.dataset.k = ""; return; }
   img.style.width = best.w + "px"; img.style.top = best.end - best.w * p[1] / p[0] + "px";
 }
-addEventListener("resize", () => { if (st.tab === "rec") drawPpogi(); });
+addEventListener("resize", () => { if (st.tab === "rec") { drawPpogi(); fitNums(true); } });
 /* 폰 글자 크기가 바뀌면 배치와 뽁이 자리를 다시 맞춰요 */
-const sizeUp = () => { document.documentElement.classList.toggle("xl", $("ruler").getBoundingClientRect().height > 16); if (st.tab === "rec") drawPpogi(); };
+const sizeUp = () => { document.documentElement.classList.toggle("xl", $("ruler").getBoundingClientRect().height > 16); if (st.tab === "rec") { drawPpogi(); fitNums(); } };
 if (window.ResizeObserver) new ResizeObserver(sizeUp).observe($("ruler"));
 
 /* ---------- 추천받기 ---------- */
@@ -804,6 +815,23 @@ function drawList(hot) {
   }));
 }
 function play(first) { const a = $("rec"); a.classList.remove("play", "first"); void a.offsetWidth; a.classList.add("play"); if (first) a.classList.add("first"); }
+/* 숫자 줄: 한 번에 온전히 보이는 개수를 정하고, 막대로 어디쯤인지 보여요 */
+function fitNums(lost) {
+  const box = $("nums"), w = box.clientWidth - 8, m = box.children.length; if (w <= 0 || !m) return;
+  const k = Math.max(1, Math.floor((w + 6) / (Math.max(46, 8 + 3.1 * $("ruler").getBoundingClientRect().height) + 6)));
+  if (box.dataset.k !== "" + k) { box.dataset.k = k; box.style.setProperty("--k", k); showNum("auto"); }
+  if (lost) { const at = box.scrollLeft * k / (w + 6); if (Math.abs(at - Math.round(at)) > .04) showNum("auto"); }      // 창 크기가 바뀌며 칸이 어중간하게 걸렸으면 바로잡아요
+  drawBar();
+}
+function drawBar() {
+  const box = $("nums"), bar = $("bar"), all = box.scrollWidth, see = box.clientWidth; bar.hidden = all <= see + 1; if (bar.hidden) return;
+  bar.firstChild.style.width = see / all * 100 + "%"; bar.firstChild.style.left = Math.min(1 - see / all, Math.max(0, box.scrollLeft / all)) * 100 + "%";
+}
+function showNum(behavior) {       // 고른 숫자가 가운데쯤 오게, 칸이 잘리지 않는 자리로
+  const box = $("nums"), k = +box.dataset.k || 4, l = box.children[Math.max(0, Math.min(st.n - 1 - Math.floor((k - 1) / 2), box.children.length - k))];
+  if (l) box.scrollTo({ left: l.offsetLeft - 4, behavior });
+}
+$("nums").addEventListener("scroll", drawBar, { passive: true });
 function drawTop() {
   const some = my.plan.size > 0, rest = Math.max(0, left());      // 넣은 계획이 있으면 전체가 아니라 남은 연차로 물어요
   $("totalWord").textContent = some ? "남은 연차" : "내 연차"; $("totalA").setAttribute("aria-label", some ? "남은 연차 개수" : "내 연차 전체 개수");
@@ -816,6 +844,7 @@ function drawTop() {
     l.append(r, el("span", "", i)); return l;
   }));
   const r = box.querySelector(`input[value="${st.n}"]`); if (r) r.checked = true;
+  fitNums();
   $("minus").disabled = !m || st.n === 1; $("plus").disabled = st.n >= m;
   drawModes();
   $("month").value = st.month; $("monthText").textContent = st.month ? st.month + "월만" : "달 고르기"; $("monthBox").classList.toggle("set", !!st.month);
@@ -843,8 +872,7 @@ function drawRec(first, hot) {
 }
 function setN(n, first) {
   st.n = Math.min(Math.max(1, limit()), Math.max(1, n)); solve(); drawRec(first);
-  const box = $("nums"), r = box.querySelector(":checked"), l = r && r.parentNode;
-  if (l) box.scrollTo({ left: l.offsetLeft - (box.clientWidth - l.offsetWidth) / 2, behavior: first || matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  showNum(first || matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth");
 }
 for (let i = 0; i <= TOTAL_MAX; i++) for (const id of ["totalA", "totalB"]) $(id).append(new Option(i + "개", i));
 for (let i = 0; i < FULL; i++) $("totalH").append(new Option(i + "시간", i));
